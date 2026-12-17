@@ -293,9 +293,11 @@
         linear-gradient(to top, rgba(21,0,41,0.75) 0%, rgba(21,0,41,0) 38%),
         linear-gradient(to bottom, rgba(21,0,41,0.6) 0%, rgba(21,0,41,0) 24%);
     }
-    #hero { align-items: center; padding: 0; }
+    #hero { height: auto; min-height: max(100svh, 640px); padding: 0; flex-direction: column; align-items: stretch; justify-content: flex-end; }
     .hero-content.premium {
-      padding: 120px 52px 150px;
+      position: relative; z-index: 2;
+      margin-top: auto;
+      padding: 140px 52px 56px;
       max-width: 760px;
     }
     .hero-kicker {
@@ -355,7 +357,7 @@
     .hero-btn:focus-visible, .hero-link:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; }
 
     .hero-facts {
-      position: absolute; left: 52px; right: 52px; bottom: 44px; z-index: 2;
+      position: relative; z-index: 2; margin: 0 52px 44px;
       display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0;
       border-top: 1px solid rgba(247,244,238,0.22);
       padding-top: 22px;
@@ -372,15 +374,15 @@
     .hero-facts b { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 400; color: #FFFFFF; }
 
     @media (max-width: 1024px) {
-      .hero-content.premium { padding: 120px 32px 170px; }
-      .hero-facts { left: 32px; right: 32px; }
+      .hero-content.premium { padding: 130px 32px 48px; }
+      .hero-facts { margin: 0 32px 36px; }
       .hero-facts li { padding-right: 28px; margin-right: 28px; }
     }
     @media (max-width: 768px) {
       .hero-bg::after {
         background: linear-gradient(to top, rgba(21,0,41,0.92) 0%, rgba(21,0,41,0.7) 45%, rgba(21,0,41,0.45) 100%);
       }
-      #hero { align-items: flex-end; height: auto; min-height: 100svh; }
+      #hero { min-height: 100svh; }
       .hero-content.premium { padding: 140px 24px 48px; }
       .hero-btn { width: 100%; }
       .hero-facts { position: static; display: none; }
